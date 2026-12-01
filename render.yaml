@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pata-amiga-admin-teste
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health.php
+    envVars:
+      - key: PATA_AMIGA_DATA_DIR
+        value: /var/data
+      - key: PATA_AMIGA_DB_PATH
+        value: /var/data/database/bdPataAmiga.db
+      - key: PATA_AMIGA_UPLOAD_DIR
+        value: /var/data/uploads/pets
+      - key: PATA_AMIGA_SEED_DB_PATH
+        value: /var/www/html/database/bdPataAmiga.db
+    disk:
+      name: pata-amiga-admin-test-data
+      mountPath: /var/data
+      sizeGB: 1
